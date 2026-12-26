@@ -21,8 +21,20 @@ public class OnlineQuiz {
 		questionMap.put("Correct", Correct);
 		this.Quizzes.get(QuizNo).put(thisQuestion, questionMap); //Add the question HashMap to the HashMap for the quiz (stored in the master HashMap)
 	}
-		public HashMap<Integer, HashMap<String, HashMap<String, String[]>>> fetchAllData () {
+	public HashMap<Integer, HashMap<String, HashMap<String, String[]>>> fetchAllData () {
 		return this.Quizzes;
+	}
+	public void addQuestions (int QuizNo, String[] Questions, String[][] Answers, String[][] Correct) {
+		for (int i=0; i < Questions.length; i++) {
+			Integer currentQuestions = this.Quizzes.get(QuizNo).size();
+			String thisQuestion = Integer.toString(currentQuestions);
+			HashMap<String, String[]> questionMap = new HashMap<>();
+			String[] questionArray = {Question[i]};
+			questionMap.put("Question", questionArray);
+			questionMap.put("Answers", Answers[i]);
+			questionMap.put("Correct", Correct[i]);
+			this.Quizzes.get(QuizNo).put(thisQuestion, questionMap);
+		}
 	}
 	// Next implement an addQuestions method that takes an Array for the "Question" argument and nested arrays for the "Answers" and "Correct" arguments
 }
