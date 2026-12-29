@@ -1,6 +1,9 @@
 package com.OnlineQuiz;
 
+import java.io.*;
 import java.util.HashMap;
+import com.google.gson.Gson;
+
 public class QuizManager {
     int NoQuizzes = 0;
     HashMap<Integer, HashMap<String, HashMap<String, String[]>>> Quizzes = new HashMap<>(); //Declare static master HashMap
@@ -37,6 +40,18 @@ public class QuizManager {
             questionMap.put("Correct", Correct[i]);
             this.Quizzes.get(QuizNo).put(thisQuestion, questionMap);
         }
+    }
+    public String fetchQuizJson() {
+        Gson gson = new Gson();
+        String json = gson.toJson(this.Quizzes);
+        return json;
+    }
+    public void dumpQuizJson(String fileName) throws IOException {
+        Gson gson = new Gson();
+        File gsonFile = new File(fileName);
+        String json = gson.toJson(this.Quizzes);
+        FileWriter fw = new FileWriter(gsonFile, true);
+        fw.write(json);
     }
     // Next implement an addQuestions method that takes an Array for the "Question" argument and nested arrays for the "Answers" and "Correct" arguments
 }
