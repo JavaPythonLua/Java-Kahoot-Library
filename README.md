@@ -1,5 +1,4 @@
-﻿# Java-Kahoot-Library
-## I am in no way associated with or sponsored by the online quiz platform Kahoot!
+﻿# Java-Online-Quiz
 ## This is a WIP Java libray that should help people to make online multiplayer quiz games.<br><br>
 
 ### MIT License
