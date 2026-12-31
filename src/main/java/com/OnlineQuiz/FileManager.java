@@ -7,7 +7,7 @@ import java.util.Scanner;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-public class QuizManager {
+public class FileManager {
     int NoQuizzes = 0;
     HashMap<Integer, HashMap<String, HashMap<String, String[]>>> Quizzes = new HashMap<>(); //Declare static master HashMap
     String json = null;
