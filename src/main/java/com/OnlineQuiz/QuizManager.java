@@ -7,8 +7,6 @@ import java.util.Scanner;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-// REMEMBER TO EDIT THE MAIN CLASS WHEN REPACKAGED AS A LIBRARY RATHER THAN A PROGRAM
-
 public class QuizManager {
     int NoQuizzes = 0;
     HashMap<Integer, HashMap<String, HashMap<String, String[]>>> Quizzes = new HashMap<>(); //Declare static master HashMap
