@@ -1,5 +1,5 @@
 ﻿# Java-Online-Quiz
-## This is a WIP Java libray that should help people to make online multiplayer quiz games.<br><br>
+## This is a WIP Java library that should help people to make online multiplayer quiz games.<br><br>
 
 # THIS IS NOT AN EXECUTABLE PROGRAM
 ## This is the source code which, when completed, will be packaged into a JAR file to be imported into other programs as a library.
