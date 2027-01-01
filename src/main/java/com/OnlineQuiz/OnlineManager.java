@@ -2,11 +2,13 @@ package com.OnlineQuiz;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.Charset;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.net.*;
+import java.nio.charset.StandardCharsets;
 
 public class OnlineManager {
     HashMap<Integer, HashMap<String, HashMap<String, String[]>>> quizMap;
@@ -77,7 +79,7 @@ public class OnlineManager {
             }
         }
     }
-    public int triggerNextQuestion () {
+    public int triggerNextQuestion (Charset encoding) {
         int failed = 0;
         if (socketType.equals("TCP")) {
             Iterator<Socket> it = this.tcpClients.iterator();
@@ -89,7 +91,7 @@ public class OnlineManager {
                 try {
                     Socket client = it.next();
                     OutputStream out = client.getOutputStream();
-                    out.write(questionTitle.getBytes());
+                    out.write(questionTitle.getBytes(encoding));
                     out.flush();
                 } catch (IOException e) {
                     failed++;
